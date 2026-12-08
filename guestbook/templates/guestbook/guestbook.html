@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Guestbook</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .entry {
+            background: #f8fafc;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Guestbook</h1>
+    <p style="text-align:center;">
+        Leave a message and share your thoughts!
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <label>Your Name</label>
+        {{ form.name }}
+        {% for error in form.name.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <label>Your Message</label>
+        {{ form.message }}
+        {% for error in form.message.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit">Sign Guestbook</button>
+    </form>
+
+    <hr>
+
+    <h2>Guestbook Entries</h2>
+
+    {% for entry in entries %}
+        <div class="entry">
+            <strong>{{ entry.name }}</strong>
+            <p>{{ entry.message }}</p>
+        </div>
+    {% empty %}
+        <p>No entries yet. Be the first to sign!</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
